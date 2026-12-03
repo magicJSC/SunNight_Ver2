@@ -70,23 +70,16 @@ public sealed class FieldLaboratory : MonoBehaviour
         if (!atDoor || !FieldSession.State.HasBasementMap || PlayerController.isDie || Managers.Game.isCantPlay) return;
         atDoor = false;
         room.SetActive(true);
-        MovePlayer(Center + new Vector2(0, -1));
+        FieldHUD.CloseStory();
+        Managers.Game.player.GetComponent<PlayerController>().WarpTo(Center + new Vector2(0, -1));
         FieldHUD.Notify("지하 연구실 · 북쪽 책상의 단말을 조사하자.");
     }
     void Leave()
     {
-        MovePlayer(Entrance + Vector2.down * 3.5f);
+        FieldHUD.CloseStory();
+        Managers.Game.player.GetComponent<PlayerController>().WarpTo(Entrance + Vector2.down * 3.5f);
         room.SetActive(false);
         if (FieldSession.State.sunNightJournalRead)
             FieldHUD.Notify("지상으로 돌아왔다. M으로 야영지와 동쪽 공장의 위치를 확인하자.");
-    }
-    static void MovePlayer(Vector2 destination)
-    {
-        FieldHUD.CloseStory();
-        var body = Managers.Game.player.GetComponent<Rigidbody2D>();
-        body.linearVelocity = Vector2.zero;
-        body.position = destination;
-        Managers.Game.player.transform.position = destination;
-        Physics2D.SyncTransforms();
     }
 }
