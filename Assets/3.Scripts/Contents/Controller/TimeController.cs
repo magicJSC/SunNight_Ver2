@@ -66,6 +66,14 @@ public class TimeController : MonoBehaviour
         StartCoroutine(UpdateTime());
     }
 
+    public void StartFirstFieldDay()
+    {
+        // TutorialScene uses day zero until the first field trigger.
+        if (!FieldSession.Active || day != 0) return;
+        RestoreClock(1, 330);
+        gameObject.SetActive(true);
+    }
+
     // Loading a cleared night must not fire nightEvent and spawn the same wave again.
     public void RestoreClock(int savedDay, float savedTime)
     {

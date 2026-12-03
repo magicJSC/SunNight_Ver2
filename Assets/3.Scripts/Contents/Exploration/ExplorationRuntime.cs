@@ -139,6 +139,7 @@ public sealed class ExplorationRuntime : MonoBehaviour
     {
         if (!FieldSession.Active || FieldSession.State.HasBasementMap) return;
         FieldSession.State.basementMapReceived = true;
+        Managers.Game.timeController.StartFirstFieldDay();
         FieldHUD.ShowStory(FieldHUD.StoryPage.Map);
     }
     public static void GrantFirstNightReward()
